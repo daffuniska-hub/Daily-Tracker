@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111827">
+
+    <title>Daily Tracker</title>
+<!-- PWA Manifest -->
+<link rel="manifest" href="./manifest.webmanifest">
+
+<!-- Theme Color -->
+<meta name="theme-color" content="#2196f3">
+
+<!-- Mobile Support -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+</head>
+
+<body>
+
+    <header>
+        <h1>Daily Tracker</h1>
+        <p id="todayLabel"></p>
+    </header>
+
+    <main>
+
+        <!-- Progress harian -->
+        <section class="card">
+            <h2>Progress Hari Ini</h2>
+
+            <h1 id="progressText">0%</h1>
+
+            <div class="progress-container">
+                <div id="progressBar"></div>
+            </div>
+
+            <p id="progressCount">0 / 0 selesai</p>
+        </section>
+
+        <!-- Tambah kategori -->
+        <section class="card">
+
+            <h2>Tambah Kategori</h2>
+
+            <form id="categoryForm">
+                <input
+                    type="text"
+                    id="categoryInput"
+                    placeholder="Nama kategori"
+                    required
+                >
+
+                <button type="submit">
+                    + Kategori
+                </button>
+            </form>
+
+            <hr>
+
+            <h2>Tambah Aktivitas</h2>
+
+            <form id="activityForm">
+
+                <select id="categorySelect" required>
+                    <option value="">Pilih kategori</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="activityInput"
+                    placeholder="Nama aktivitas"
+                    required
+                >
+
+                <button type="submit">
+                    + Aktivitas
+                </button>
+
+            </form>
+
+        </section>
+      <!-- Service Worker Registration -->
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("./sw.js")
+            .then((registration) => {
+
+                console.log(
+                    "Service Worker berhasil:",
+                    registration.scope
+                );
+
+            })
+            .catch((error) => {
+
+                console.error(
+                    "Service Worker gagal:",
+                    error
+                );
+
+            });
+
+    });
+
+}
+
+</script>
+
+        <!-- Daftar kategori -->
+        <section>
+
+            <h2>Kegiatan Saya</h2>
+
+            <div id="categoryList"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Daily Tracker
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
